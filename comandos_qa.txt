@@ -1,0 +1,82 @@
+COMANDOS QA AUTOMATION (PYTEST, SELENIUM, API, JENKINS)
+
+========================
+
+EJECUCIÓN BÁSICA
+
+========================
+
+python -m pytest -v # Ejecuta todos los tests con detalle (verbose)
+
+python -m pytest -v tests/api # Ejecuta solo los tests de API
+
+python -m pytest -v tests/ui # Ejecuta solo los tests UI (Selenium)
+
+python -m pytest -v -s # Ejecuta tests mostrando los print() en consola
+
+========================
+
+REPORTES
+
+========================
+
+python -m pytest -v –html=report.html –self-contained-html # Genera un
+reporte HTML con los resultados de los tests
+
+python -m pytest -v –html=report.html –self-contained-html tests/ui #
+Genera reporte solo para tests UI
+
+========================
+
+SCREENSHOTS (AUTOMÁTICO)
+
+========================
+
+No es comando directo.
+
+Se activa mediante código en conftest.py con:
+
+pytest_runtest_makereport
+
+Guarda screenshots automáticamente cuando un test UI falla.
+
+========================
+
+INSTALACIÓN DEPENDENCIAS
+
+========================
+
+python -m pip install -r requirements.txt # Instala todas las librerías
+del proyecto
+
+python -m pip install pytest-html # Instala plugin para generar reportes
+HTML
+
+========================
+
+PARAMETRIZACIÓN
+
+========================
+
+python -m pytest -v -s tests/api/test_api_parametrized_users.py #
+Ejecuta tests parametrizados mostrando cada caso
+
+========================
+
+JENKINS (EJECUCIÓN)
+
+========================
+
+cd /d “C:/ruta/a/tu/proyecto” python -m pip install -r requirements.txt
+python -m pytest -v # Comandos usados en Jenkins para ejecutar el
+pipeline
+
+========================
+
+DEBUG
+
+========================
+
+python -m pytest -v -s # Permite ver prints para depuración
+
+pytest -x # Detiene ejecución en el primer fallo
